@@ -102,10 +102,10 @@ body{background:linear-gradient(180deg,#b9e8ff 0%,#fff5df 58%,#f8c5d5 100%);colo
 <header class="top">
   <div class="brand">🍰 ماجراجویی با آشپز کسری</div>
   <div class="progress-wrap">
-    <div class="progress-label"><span>پیشرفت ماجراجویی</span><strong id="progressText">۰ از ۵ مرحله</strong></div>
+    <div class="progress-label"><span>پیشرفت ماجراجویی</span><strong id="progressText">۰ از ۱۰ مرحله</strong></div>
     <div class="progress"><span id="progressBar"></span></div>
   </div>
-  <div class="stars" id="stars" aria-label="پنج ستارهٔ قابل دریافت">☆☆☆☆☆</div>
+  <div class="stars" id="stars" aria-label="ده ستارهٔ قابل دریافت">☆☆☆☆☆</div>
   <button class="secondary sound-toggle" id="soundToggle" onclick="toggleSound()" aria-pressed="true">🔊 صدا روشن</button>
 </header>
 <main class="kitchen"><div class="content" id="game"></div></main>
@@ -191,10 +191,10 @@ function shell(title,tag,msg,body){
 }
 function start(){step=0;stars=0;wrong=0;answered=false;update();welcome()}
 function welcome(){
- shell('به آشپزخانه‌ی کسری خوش آمدی!','شروع ماجراجویی','سلام دستیار کوچولوی من! برای مهمانی بزرگی آماده می‌شوم. کمکم می‌کنی کیک و پیتزا و شکلات‌ها را عادلانه تقسیم کنیم؟ در این سفر با مفهوم کسر آشنا می‌شویم.','<div class="lesson"><span class="food">🎂 🍕 🍫</span><h3>آماده‌ای؟</h3><p>در هر مأموریت یک کار تازه داریم. با پاسخ درست یک ستاره می‌گیری و نوار پیشرفتت جلو می‌رود.</p></div><div class="actions"><button class="primary" onclick="lessonWhole()">بزن بریم! 🚀</button></div>');
+ shell('به آشپزخانه‌ی کسری خوش آمدی!','شروع ماجراجویی','سلام دستیار کوچولوی من! برای مهمانی بزرگی آماده می‌شوم. کمکم می‌کنی کیک و پیتزا و شکلات‌ها را عادلانه تقسیم کنیم؟ در این سفر با مفهوم کسر آشنا می‌شویم.','<div class="lesson"><span class="food">🎂 🍕 🍫</span><h3>آماده‌ای؟</h3><p>در هر مأموریت یک کار تازه داریم. با پاسخ درست یک ستاره می‌گیری و نوار پیشرفتت جلو می‌رود.</p></div><div class="actions"><button class="primary" id="startJourneyBtn" type="button" onclick="lessonWhole()">بزن بریم!</button></div>');
 }
 function lessonWhole(){
- shell('مأموریت آموزشی: کل و جزء','آموزش ۱','اول از همه باید با «کل» و «جزء» آشنا شویم. وقتی خوراکی کامل و تقسیم‌نشده باشد، به آن کل می‌گوییم. وقتی آن را به قسمت‌های مساوی تقسیم کنیم، هر تکه یک جزء از کل است.','<div class="lesson"><div class="art-row"><img class="art-img" src="'+art.cakeWhole+'" alt="کیک کامل"><img class="art-img" src="'+art.pizzaWhole+'" alt="پیتزای کامل"></div><h3>هر خوراکی کامل = یک کل</h3><p>حالا کیک را به ۴ قسمت مساوی تقسیم می‌کنیم. هر تکه، یک‌چهارم کیک کامل است.</p><div class="art-row">'+foodDiagram('cake',4,1)+'</div><p>یادت باشد: قسمت‌ها باید <b>مساوی</b> باشند؛ یعنی اندازه‌ی همه با هم برابر باشد.</p></div><div class="actions"><button class="primary" onclick="lessonThirds()">ادامه آموزش</button></div>');
+ shell('مأموریت آموزشی: کل و جزء','آموزش ۱','اول از همه باید با «کل» و «جزء» آشنا شویم. وقتی خوراکی کامل و تقسیم‌نشده باشد، به آن کل می‌گوییم. وقتی آن را به قسمت‌های مساوی تقسیم کنیم، هر تکه یک جزء از کل است.','<div class="lesson"><div class="art-row"><img class="art-img" src="${art.cakeWhole}" alt="کیک کامل"><img class="art-img" src="${art.pizzaWhole}" alt="پیتزای کامل"></div><h3>هر خوراکی کامل = یک کل</h3><p>حالا کیک را به ۴ قسمت مساوی تقسیم می‌کنیم. هر تکه، یک‌چهارم کیک کامل است.</p><div class="art-row">'+foodDiagram('cake',4,1)+'</div><p>یادت باشد: قسمت‌ها باید <b>مساوی</b> باشند؛ یعنی اندازه‌ی همه با هم برابر باشد.</p></div><div class="actions"><button class="primary" onclick="lessonThirds()">ادامه آموزش</button></div>');
 }
 function lessonThirds(){
  shell('یک‌سوم و دوسوم','آموزش ۲','این کیک به ۳ قسمت مساوی تقسیم شده است. هر قسمت یک‌سوم کیک است. اگر ۲ قسمت از ۳ قسمت را انتخاب کنیم، یعنی دوسوم کیک را داریم.','<div class="lesson"><div class="art-row"><img class="art-img" src="'+art.cakeThirdOne+'" alt="یک‌سوم کیک"><img class="art-img" src="'+art.cakeThirdTwo+'" alt="دوسوم کیک"></div><p><b>یک‌سوم:</b> یک قسمت از سه قسمت مساوی</p><p><b>دوسوم:</b> دو قسمت از سه قسمت مساوی</p></div><div class="actions"><button class="primary" onclick="question(1)">شروع مأموریت‌ها 🍽️</button></div>');
@@ -235,7 +235,7 @@ function question(n){
  };
  const q=data[n];
  let opts=q.opts.map((o,i)=>`<button class="option" onclick="choose(${n},${i})">${foodDiagram(o.kind,o.parts,o.selected)}<small>${o.label}</small></button>`).join('');
- const intro = n===1 ? '<img class="art-img" src="'+art.cakeWhole+'" alt="کیک کامل">' : n===2 ? '<img class="art-img" src="'+art.pizzaWhole+'" alt="پیتزای کامل">' : n===3 ? '<img class="art-img" src="'+art.chocoWhole+'" alt="شکلات کامل">' : n===4 ? '<img class="art-img" src="'+art.cakeThirdOne+'" alt="کیک سه‌قسمتی">' : '<img class="art-img" src="'+art.pizzaWhole+'" alt="پیتزای کامل">';
+ const intro = n===1 ? '<img class="art-img" src="'+art.cakeWhole+'" alt="کیک کامل">' : n===2 ? '<img class="art-img" src="'+art.pizzaWhole+'" alt="پیتزای کامل">' : n===3 ? '<img class="art-img" src="'+art.chocoWhole+'" alt="شکلات کامل">' : n===4 ? foodDiagram('cake',3,1) : '<img class="art-img" src="'+art.pizzaWhole+'" alt="پیتزای کامل">';
  shell(q.title,q.tag,q.msg,`<div class="lesson"><div class="art-row">${intro}</div><p>${n<=2?'به تعداد قسمت‌ها دقت کن و تصویر درست را انتخاب کن.':'به تعداد قسمت‌ها و قسمت‌های رنگی دقت کن و تصویر درست را انتخاب کن.'}</p></div><div class="options">${opts}</div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions" id="nextArea"></div>`);
  window.currentQuestion=q;
 }
@@ -266,5 +266,412 @@ function finish(){
 }
 start();
 </script>
+
+<style>
+/* بخش‌های افزوده‌شده؛ بدون تغییر در ظاهر مراحل قبلی */
+.new-panel{background:#fffdf8;border:2px solid #e8bd68;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 14px #70421f12}
+.new-panel p{line-height:2}
+.new-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:14px 0}
+.new-card{background:#fff;border:2px solid #efd49d;border-radius:17px;padding:12px;text-align:center}
+.new-card h4{margin:8px 0;color:#754323}
+.new-card button{margin-top:8px}
+.new-choice{background:#fff;border:2px solid #e7c98e;border-radius:16px;padding:12px;min-height:110px;color:#47352d}
+.new-choice.correct{border-color:#5bbd82;background:#effff4}
+.new-choice.wrong{border-color:#e87979;background:#fff2f0}
+.fraction{font-size:25px;font-weight:bold;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:4px 8px}
+.fraction .bar{width:32px;border-top:2px solid currentColor;margin:2px 0}
+.match-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:680px;margin:18px auto;padding:10px;touch-action:none}
+.match-col{display:flex;flex-direction:column;gap:12px;z-index:2}
+.match-node{background:#fff;border:2px solid #e8bd68;border-radius:15px;padding:10px;min-height:92px;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column;touch-action:none;user-select:none}
+.match-node.active{border-color:#d45a83;background:#fff0f5}
+.match-node.matched{border-color:#55ae7d;background:#effff4}
+.match-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.match-node .diagram{height:88px;max-width:110px}
+.helper-box{background:#f4f9ff;border:2px solid #b7d5ed;border-radius:18px;padding:14px;margin:12px 0}
+.helper-box button{background:#fff;border:1px solid #a9c7df;border-radius:12px;padding:9px;margin:4px;color:#31506a}
+.timer{font-size:28px;font-weight:bold;color:#9a542d;text-align:center;margin:10px}
+.badge-art{display:inline-grid;place-items:center;min-width:110px;min-height:90px;padding:10px;border-radius:18px;background:linear-gradient(145deg,#fff3c4,#ffe2a8);border:2px solid #e7b54d;font-weight:bold}
+@media(max-width:600px){.match-board{gap:9px;padding:4px}.match-node{padding:7px;min-height:85px;font-size:12px}.match-node .diagram{height:75px}.new-panel{padding:12px}}
+</style>
+<script>
+/* توسعه بازی: پنج مرحله قبلی حفظ شده‌اند؛ پنج مأموریت تازه پس از آموزش‌ها می‌آیند. */
+const extendedTotal = 10;
+const oldChoose = choose;
+function update(){
+  progressBar.style.width=(step/extendedTotal*100)+'%';
+  progressText.textContent=fa(step)+' از '+fa(extendedTotal)+' مرحله';
+  starsEl.textContent='★'.repeat(stars)+'☆'.repeat(extendedTotal-stars);
+  starsEl.setAttribute('aria-label',fa(stars)+' ستاره از ۱۰ ستاره');
+}
+function choose(n,index){
+  if(answered)return;
+  const q=window.currentQuestion;
+  const chosen=q.opts[index].value;
+  const buttons=[...document.querySelectorAll('.option')];
+  if(chosen===q.correct){
+    answered=true;stars++;step=n;update();
+    playTone('good');setTimeout(()=>playTone('star'),220);
+    speak('آفرین! پاسخ درست است. یک ستاره برای تو!');
+    buttons[index].classList.add('selected');
+    const f=document.getElementById('feedback');
+    f.className='feedback show good';
+    f.innerHTML='آفرین! پاسخ درست است. یک ستاره برای تو.';
+    document.getElementById('nextArea').innerHTML=
+      `<button class="primary" onclick="${n===5?'newLessonsStart()':`question(${n+1})`}">${n===5?'ادامه به آموزش‌های تازه':'رفتن به مأموریت بعدی'}</button>`;
+  }else{
+    wrong++;playTone('bad');speak('اشکالی ندارد! دوباره فکر کن. '+q.help);
+    const f=document.getElementById('feedback');
+    f.className='feedback show try';
+    f.innerHTML='یک بار دیگر فکر کن. '+q.help+'<br><b>دوباره امتحان کن؛ من کمکت می‌کنم.</b>';
+  }
+}
+function frac(a,b){return `<span class="fraction"><span>${fa(a)}</span><span class="bar"></span><span>${fa(b)}</span></span>`}
+function newLessonsStart(){
+  shell('کسرها رو وصل کن!','آموزش تازه ۱','حالا وقت یک تمرین تازه است. هر شکل را به پیتزایی وصل کن که همان مقدار را نشان می‌دهد. از شکل سمت راست یا چپ شروع کن و با انگشت خط بکش.',`
+  <div class="new-panel"><p>دایره‌ها را به تصویر پیتزای هم‌مقدار وصل کن. هر اتصال درست سبز می‌شود.</p>
+  <div class="match-board" id="matchBoard">
+    <svg class="match-svg" id="matchSvg"></svg>
+    <div class="match-col">
+      <div class="match-node" data-side="left" data-pair="third">${frac(1,3)}<span>یک‌سوم</span></div>
+      <div class="match-node" data-side="left" data-pair="threefourths">${frac(3,4)}<span>سه‌چهارم</span></div>
+      <div class="match-node" data-side="left" data-pair="half">${frac(1,2)}<span>نصف</span></div>
+    </div>
+    <div class="match-col">
+      <div class="match-node" data-side="right" data-pair="half">${foodDiagram('pizza',2,1)}<span>نصف پیتزا</span></div>
+      <div class="match-node" data-side="right" data-pair="third">${foodDiagram('pizza',3,1)}<span>یک‌سوم پیتزا</span></div>
+      <div class="match-node" data-side="right" data-pair="threefourths">${foodDiagram('pizza',4,3)}<span>سه‌چهارم پیتزا</span></div>
+    </div>
+  </div><div id="matchFeedback" class="feedback show">برای شروع، یکی از کسرها را لمس کن و به تصویر مناسب وصل کن.</div>
+  <div class="actions"><button class="primary" id="matchNext" disabled onclick="showNewLesson(2)">ادامه آموزش</button></div></div>`);
+  initMatchBoard();
+}
+function initMatchBoard(){
+  const board=document.getElementById('matchBoard'),svg=document.getElementById('matchSvg');
+  if(!board)return;
+  svg.setAttribute('viewBox',`0 0 ${board.clientWidth} ${board.clientHeight}`);
+  let startNode=null,line=null,matched=new Set();
+  const ns='http://www.w3.org/2000/svg';
+  function point(e){const r=board.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  board.querySelectorAll('.match-node').forEach(node=>{
+    node.addEventListener('pointerdown',e=>{
+      if(node.classList.contains('matched'))return;
+      e.preventDefault();startNode=node;node.classList.add('active');
+      const p=point(e);line=document.createElementNS(ns,'line');
+      line.setAttribute('x1',p.x);line.setAttribute('y1',p.y);line.setAttribute('x2',p.x);line.setAttribute('y2',p.y);
+      line.setAttribute('stroke','#d45a83');line.setAttribute('stroke-width','4');line.setAttribute('stroke-linecap','round');svg.appendChild(line);
+      board.setPointerCapture(e.pointerId);
+    });
+  });
+  board.addEventListener('pointermove',e=>{if(!line)return;const p=point(e);line.setAttribute('x2',p.x);line.setAttribute('y2',p.y)});
+  board.addEventListener('pointerup',e=>{
+    if(!line||!startNode)return;
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.match-node');
+    startNode.classList.remove('active');
+    if(target&&target!==startNode&&target.dataset.side!==startNode.dataset.side&&!target.classList.contains('matched')){
+      if(target.dataset.pair===startNode.dataset.pair){
+        target.classList.add('matched');startNode.classList.add('matched');
+        line.setAttribute('stroke','#48a878');line.setAttribute('x2',point({clientX:e.clientX,clientY:e.clientY}).x);line.setAttribute('y2',point({clientX:e.clientX,clientY:e.clientY}).y);
+        matched.add(startNode.dataset.pair);
+        const fb=document.getElementById('matchFeedback');fb.className='feedback show good';fb.textContent='اتصال درست بود. این دو مقدار برابرند.';
+        if(matched.size===3){fb.textContent='آفرین! هر سه کسر را درست وصل کردی.';document.getElementById('matchNext').disabled=false;playTone('good')}
+      }else{line.remove();const fb=document.getElementById('matchFeedback');fb.className='feedback show try';fb.textContent='این دو مقدار برابر نیستند. دوباره تلاش کن.';playTone('bad')}
+    }else{line.remove()}
+    startNode=null;line=null;
+  });
+  board.addEventListener('pointercancel',()=>{if(line)line.remove();if(startNode)startNode.classList.remove('active');startNode=null;line=null});
+}
+function showNewLesson(which){
+  const lessons={
+  2:{title:'آموزش کسرهای مساوی',tag:'آموزش تازه ۲',msg:'دو کسر ممکن است شکل نوشتاری متفاوتی داشته باشند، اما مقدار یکسانی را نشان بدهند. به دو کیک نگاه کن.',body:`<div class="new-panel"><div class="art-row">${foodDiagram('cake',2,1)}${foodDiagram('cake',4,2)}</div><h3>${frac(1,2)} = ${frac(2,4)}</h3><p>در تصویر اول، یک قسمت از دو قسمت مساوی رنگی است. در تصویر دوم، دو قسمت از چهار قسمت مساوی رنگی است. هر دو دقیقاً نصف یک کیک هم‌اندازه‌اند؛ پس این دو کسر مساوی‌اند.</p><p><b>نکته:</b> برای ساختن کسر مساوی، صورت و مخرج را در یک عدد یکسان ضرب می‌کنیم یا بر یک عدد یکسانِ غیرصفر تقسیم می‌کنیم.</p></div>`},
+  3:{title:'مقایسه کسرها با مخرج‌های مساوی',tag:'آموزش تازه ۳',msg:'وقتی مخرج دو کسر برابر است، اندازه قسمت‌ها یکسان است. پس تعداد قسمت‌های انتخاب‌شده را مقایسه می‌کنیم.',body:`<div class="new-panel"><div class="art-row">${foodDiagram('pizza',4,3)}${foodDiagram('pizza',4,1)}</div><h3>${frac(3,4)} &gt; ${frac(1,4)}</h3><p>هر دو پیتزا به چهار قسمت مساوی تقسیم شده‌اند. در کسر سه‌چهارم، سه قسمت انتخاب شده و در یک‌چهارم، فقط یک قسمت.</p><p><b>قاعده:</b> اگر مخرج‌ها برابر باشند، کسری بزرگ‌تر است که صورت بزرگ‌تری داشته باشد.</p></div>`},
+  4:{title:'مقایسه کسرها با صورت‌های مساوی',tag:'آموزش تازه ۴',msg:'وقتی صورت دو کسر برابر است، تعداد قسمت‌های انتخاب‌شده یکسان است. اما هرچه مخرج بزرگ‌تر باشد، هر قسمت کوچک‌تر می‌شود.',body:`<div class="new-panel"><div class="art-row">${foodDiagram('cake',2,1)}${foodDiagram('cake',4,1)}</div><h3>${frac(1,2)} &gt; ${frac(1,4)}</h3><p>هر دو تصویر یک قسمت را نشان می‌دهند؛ اما کیک اول به دو قسمت مساوی و کیک دوم به چهار قسمت مساوی تقسیم شده است. نصف از یک‌چهارم بزرگ‌تر است.</p><p><b>قاعده:</b> اگر صورت‌ها برابر و کسرها مثبت باشند، کسری بزرگ‌تر است که مخرج کوچک‌تری داشته باشد.</p></div>`}
+  };
+  if(which>4){startNewMissions(1);return}
+  const x=lessons[which];
+  shell(x.title,x.tag,x.msg,x.body+`<div class="actions"><button class="primary" onclick="showNewLesson(${which+1})">${which===4?'رفتن به مأموریت‌های جدید':'ادامه آموزش'}</button></div>`);
+}
+const newMissionData=[
+ {title:'پیتزاهای هم‌اندازه',tag:'مأموریت تازه ۱',msg:'برای دفترچه دستور پخت، کسری باید مقدار نصف پیتزا را در دو شکل بنویسد. کدام کسر با یک‌دوم برابر است؟',kind:'recipe'},
+ {title:'آشپزخانه اشتباهات',tag:'مأموریت تازه ۲',msg:'کسری می‌گوید سه‌پنجم از یک‌پنجم کوچک‌تر است. اشتباه او را پیدا کن؛ کدام کسر بزرگ‌تر است؟',kind:'mistake'},
+ {title:'انتخاب مواد اولیه',tag:'مأموریت تازه ۳',msg:'برای دستور کیک، از هر پیمانه یک قسمت لازم داریم. کدام پیمانه مقدار بیشتری دارد؟',kind:'ingredients'},
+ {title:'میز پذیرایی را بچین!',tag:'مأموریت تازه ۴',msg:'مهمان‌ها سهم‌های مختلفی می‌خواهند. کسر درست را انتخاب کن تا میز پذیرایی کامل شود.',kind:'table'},
+ {title:'آزمون نهایی آشپز کسری',tag:'مأموریت تازه ۵',msg:'سه سفارش کوتاه داری. به هر سه پاسخ بده تا مهمانی آماده شود.',kind:'timed'}
+];
+let newMissionIndex=1, timedIndex=0, timerHandle=null, secondsLeft=35;
+function startNewMissions(i){newMissionIndex=i;renderNewMission()}
+function renderNewMission(){
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null}
+ const m=newMissionData[newMissionIndex-1];
+ if(m.kind==='timed'){renderTimedMission();return}
+ let body='';
+ if(m.kind==='recipe'){
+  body=`<div class="new-panel"><h3>دفترچه دستور پخت کسری</h3><p>برای دستور پخت، مقدار نصف پیتزا را با کسر دیگری نشان بده.</p><div class="art-row">${foodDiagram('pizza',2,1)}</div><div class="new-grid">${newChoice(1,'یک‌چهارم',false)}${newChoice(2,'دوچهارم',true)}${newChoice(3,'سه‌چهارم',false)}</div><div id="newFeedback" class="feedback"></div></div>`;
+ }else if(m.kind==='mistake'){
+  body=`<div class="new-panel"><h3>اشتباه کسری را پیدا کن</h3><div class="art-row">${foodDiagram('pizza',5,3)}${foodDiagram('pizza',5,1)}</div><p>کدام کسر بزرگ‌تر است؟</p><div class="new-grid">${newChoice(1,'یک‌پنجم',false)}${newChoice(2,'سه‌پنجم',true)}</div><div id="newFeedback" class="feedback"></div></div>`;
+ }else if(m.kind==='ingredients'){
+  body=`<div class="new-panel"><h3>پیمانه‌های آشپزخانه</h3><p>هر دو پیمانه یک قسمت را نشان می‌دهند. کدام مقدار آرد بیشتر است؟</p><div class="art-row">${foodDiagram('cake',3,1)}${foodDiagram('cake',6,1)}</div><div class="new-grid">${newChoice(1,'یک‌سوم پیمانه',true)}${newChoice(2,'یک‌ششم پیمانه',false)}</div><div id="newFeedback" class="feedback"></div></div>`;
+ }else{
+  body=`<div class="new-panel"><h3>چیدن میز پذیرایی</h3><p>برای یک مهمان سه‌چهارم پیتزا و برای مهمان دیگر یک‌چهارم پیتزا آماده شده. کدام سهم بزرگ‌تر است؟</p><div class="art-row">${foodDiagram('pizza',4,3)}${foodDiagram('pizza',4,1)}</div><div class="new-grid">${newChoice(1,'سه‌چهارم',true)}${newChoice(2,'یک‌چهارم',false)}</div><div id="newFeedback" class="feedback"></div></div>`;
+ }
+ shell(m.title,m.tag,m.msg,body+`<div class="actions" id="newNext"></div>`);
+}
+function newChoice(id,label,correct){return `<button class="new-choice" onclick="answerNew(${id},${correct})">${label}</button>`}
+let newAnswered=false;
+function answerNew(id,correct){
+ if(newAnswered)return;
+ const fb=document.getElementById('newFeedback');
+ if(correct){
+  newAnswered=true;fb.className='feedback show good';fb.textContent='آفرین! پاسخ درست است. یک ستاره گرفتی.';
+  playTone('good');speak('آفرین! پاسخ درست است. یک ستاره گرفتی.');
+  document.getElementById('newNext').innerHTML=`<button class="primary" onclick="completeNewMission()">رفتن به مأموریت بعدی</button>`;
+ }else{fb.className='feedback show try';fb.textContent='دوباره فکر کن. به اندازه قسمت‌ها و تعداد قسمت‌های انتخاب‌شده دقت کن.';playTone('bad')}
+}
+function completeNewMission(){
+ if(newMissionIndex===1){/* دفترچه دستور پخت به‌عنوان قابلیت همراه مأموریت اول */}
+ stars++;step=5+newMissionIndex;update();newAnswered=false;
+ if(newMissionIndex<5){newMissionIndex++;renderNewMission()}
+ else{finishExtended()}
+}
+function renderTimedMission(){
+ timedIndex=0;secondsLeft=35;timedQuestion();
+}
+const timedQs=[
+ {q:'کدام کسر با یک‌دوم برابر است؟',opts:['یک‌چهارم','دوچهارم','سه‌چهارم'],correct:1},
+ {q:'کدام کسر بزرگ‌تر است؟ سه‌پنجم یا یک‌پنجم؟',opts:['سه‌پنجم','یک‌پنجم'],correct:0},
+ {q:'کدام کسر بزرگ‌تر است؟ یک‌سوم یا یک‌ششم؟',opts:['یک‌سوم','یک‌ششم'],correct:0}
+];
+function timedQuestion(){
+ const m=newMissionData[4];
+ shell(m.title,m.tag,'سه سفارش کوتاه را در زمان اختیاری حل کن. می‌توانی بدون عجله هم پاسخ بدهی.',`<div class="new-panel"><div class="timer" id="timerDisplay">${fa(secondsLeft)} ثانیه</div><p>پرسش ${fa(timedIndex+1)} از ۳: ${timedQs[timedIndex].q}</p><div class="new-grid">${timedQs[timedIndex].opts.map((x,i)=>`<button class="new-choice" onclick="answerTimed(${i})">${x}</button>`).join('')}</div><div id="timedFeedback" class="feedback"></div><p><label><input id="timerToggle" type="checkbox" checked onchange="toggleTimer(this.checked)"> زمان‌سنج روشن باشد</label></p></div>`);
+ startTimer();
+}
+function startTimer(){
+ if(timerHandle)clearInterval(timerHandle);
+ timerHandle=setInterval(()=>{
+  const toggle=document.getElementById('timerToggle');
+  if(!toggle||!toggle.checked)return;
+  secondsLeft--;const el=document.getElementById('timerDisplay');if(el)el.textContent=fa(secondsLeft)+' ثانیه';
+  if(secondsLeft<=0){clearInterval(timerHandle);timerHandle=null;const fb=document.getElementById('timedFeedback');if(fb){fb.className='feedback show try';fb.textContent='زمان تمام شد؛ می‌توانی بدون زمان‌سنج ادامه بدهی.'}const t=document.getElementById('timerToggle');if(t)t.checked=false}
+ },1000);
+}
+function toggleTimer(on){if(!on&&timerHandle){clearInterval(timerHandle);timerHandle=null}else if(on&&!timerHandle)startTimer()}
+function answerTimed(i){
+ const q=timedQs[timedIndex],fb=document.getElementById('timedFeedback');
+ if(i===q.correct){
+  playTone('good');fb.className='feedback show good';fb.textContent='درست است!';
+  setTimeout(()=>{timedIndex++;if(timedIndex<3)timedQuestion();else{if(timerHandle)clearInterval(timerHandle);stars++;step=10;update();finishExtended()}},650);
+ }else{playTone('bad');fb.className='feedback show try';fb.textContent='این پاسخ درست نیست؛ دوباره تلاش کن.'}
+}
+function finishExtended(){
+ if(timerHandle)clearInterval(timerHandle);
+ step=10;update();playTone('finish');
+ shell('جشن پایانی آشپز کسری','پایان ماجراجویی','آفرین! همه مأموریت‌ها را به پایان رساندی و به آماده‌شدن مهمانی کمک کردی.',`
+ <div class="new-panel"><div class="final-stars">۱۰ ستاره قابل دریافت</div><div class="art-row">${foodDiagram('cake',3,2)}${foodDiagram('pizza',4,3)}</div><h3>آلبوم افتخارات آشپز کسری</h3><div class="new-grid"><div class="badge-art">استاد کسرهای مساوی</div><div class="badge-art">قهرمان مقایسه</div><div class="badge-art">آشپز ماهر</div></div><p>ستاره‌های به‌دست‌آمده: ${fa(stars)} از ۱۰</p></div>
+ <div class="helper-box"><b>کسری از من بپرس!</b><p>برای مرور نکته‌ها، یکی از راهنماها را انتخاب کن:</p>
+ <button onclick="helperAnswer('equal')">کسر مساوی یعنی چه؟</button><button onclick="helperAnswer('denom')">مخرج‌های مساوی</button><button onclick="helperAnswer('numer')">صورت‌های مساوی</button>
+ <div id="helperAnswer" aria-live="polite"></div></div>
+ <div class="actions"><button class="primary" onclick="start()">شروع دوباره</button></div>`);
+}
+function helperAnswer(topic){
+ const answers={
+ equal:'کسرهای مساوی مقدار یکسان دارند؛ برای نمونه یک‌دوم و دوچهارم هر دو نصف یک کل هم‌اندازه‌اند.',
+ denom:'اگر مخرج‌ها برابر باشند، اندازه قسمت‌ها یکسان است؛ صورت بزرگ‌تر، کسر بزرگ‌تر را نشان می‌دهد.',
+ numer:'اگر صورت‌ها برابر و کسرها مثبت باشند، مخرج کوچک‌تر به معنی قسمت‌های بزرگ‌تر است؛ پس کسر بزرگ‌تر می‌شود.'
+ };
+ document.getElementById('helperAnswer').textContent=answers[topic];
+ speak(answers[topic]);
+}
+/* دسترسی به راهنمای مرور از همه بخش‌های تازه */
+function shell(title,tag,msg,body){
+ const host=document.getElementById('game');
+ if(!host) throw new Error('محفظه بازی پیدا نشد');
+ host.innerHTML=chef(msg)+`<div class="stage"><h2>${title}</h2><span class="pill">${tag}</span></div>${body}`;
+ setTimeout(()=>speak(msg),180);
+ if(!document.getElementById('quickHelper')){
+  const b=document.createElement('div');b.id='quickHelper';b.className='helper-box';
+  b.innerHTML=`<b>راهنمای کسری</b><p>اگر در حل تمرین به کمک نیاز داری، یکی از راهنماها را انتخاب کن.</p><button onclick="helperPopup('equal')">کسر مساوی</button><button onclick="helperPopup('compare')">مقایسه کسرها</button><div id="quickHelperText"></div>`;
+  host.appendChild(b);
+ }
+}
+function helperPopup(t){
+ const msg=t==='equal'?'برای پیدا کردن کسر مساوی، صورت و مخرج را در یک عدد یکسان ضرب کن.': 'اول بررسی کن صورت‌ها برابرند یا مخرج‌ها؛ سپس از قاعده مناسب استفاده کن.';
+ const el=document.getElementById('quickHelperText');if(el)el.textContent=msg;speak(msg);
+}
+/* اصلاح تصویر قدیمی یک‌سوم و دوسوم: سه قطاع دقیقاً هم‌اندازه */
+lessonThirds=function(){
+ shell('یک‌سوم و دوسوم','آموزش ۲','این کیک دقیقاً به ۳ قسمت مساوی تقسیم شده است. هر قسمت یک‌سوم کیک است. اگر ۲ قسمت از ۳ قسمت را انتخاب کنیم، یعنی دوسوم کیک را داریم.',
+ `<div class="lesson"><div class="art-row">${foodDiagram('cake',3,1)}${foodDiagram('cake',3,2)}</div>
+ <p><b>یک‌سوم:</b> یک قسمت از سه قسمت مساوی</p><p><b>دوسوم:</b> دو قسمت از سه قسمت مساوی</p>
+ <p>خطوط از مرکز کیک تا لبه کشیده شده‌اند؛ بنابراین سه قسمت هم‌اندازه و قابل‌شمارش هستند.</p></div>
+ <div class="actions"><button class="primary" onclick="question(1)">شروع مأموریت‌های قبلی</button></div>`);
+};
+/* اتصال مطمئن دکمه شروع پس از تعریف همه توابع */
+window.lessonWhole = lessonWhole;
+window.start = start;
+const startJourneyButton = document.getElementById('startJourneyBtn');
+if (startJourneyButton) {
+  startJourneyButton.addEventListener('click', () => {
+    try { lessonWhole(); }
+    catch (error) {
+      console.error('خطا در شروع بازی:', error);
+      const host = document.getElementById('game');
+      if (host) host.insertAdjacentHTML('beforeend', '<p class="feedback show try">در شروع بازی مشکلی پیش آمد. صفحه را یک‌بار تازه‌سازی کن.</p>');
+    }
+  });
+}
+/* آغاز با همان صفحه خوش‌آمد و مسیر قبلی */
+start();
+
+
+/* ===== افزونه راهنمای کاربر، مرور تصویری و راهنمای اختصاصی ===== */
+const guideStyles = `
+.guide-screen{background:linear-gradient(145deg,#fff7ed,#f5edff 55%,#e8fbf5);border:3px solid #fff;border-radius:28px;padding:clamp(16px,3vw,28px);box-shadow:0 12px 30px #59466b18;position:relative;overflow:hidden}
+.guide-screen:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffd6a555;top:-95px;left:-65px}
+.guide-head{display:flex;align-items:center;gap:14px;position:relative;z-index:1;margin-bottom:16px}
+.guide-mascots{display:flex;align-items:center;gap:8px;flex:none}
+.guide-mascot{width:76px;height:76px;border-radius:22px;background:#fff;border:2px solid #f4d8e5;display:grid;place-items:center;font-size:43px;box-shadow:0 5px 14px #59466b12}
+.guide-mascot.cat{font-size:39px;background:#f4fff9;border-color:#c9ebdc}
+.guide-bubble{background:#fff;border:2px solid #f3d4e0;border-radius:20px;padding:13px 16px;line-height:1.9;flex:1;position:relative}
+.guide-bubble:after{content:"";position:absolute;right:-9px;top:24px;width:15px;height:15px;background:#fff;border-top:2px solid #f3d4e0;border-right:2px solid #f3d4e0;transform:rotate(45deg)}
+.guide-title{font-size:clamp(20px,3vw,27px);margin:8px 0 14px;position:relative}
+.guide-card{background:#fff;border:2px solid #eadcf2;border-radius:19px;padding:15px;margin:12px 0;line-height:1.9;position:relative}
+.guide-card h3{margin:0 0 7px;color:#79558e}
+.guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.guide-step{background:#fff;border:1px solid #eadcf2;border-radius:15px;padding:12px;text-align:center;line-height:1.8}
+.guide-step b{display:block;color:#b4547a;margin-bottom:4px}
+.guide-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.guide-note{background:#fff8df;border-radius:14px;padding:11px 14px;line-height:1.9;margin-top:12px}
+.review-strip{background:linear-gradient(135deg,#fff8e6,#f3f0ff);border:2px solid #e8d8f2;border-radius:18px;padding:14px;margin:18px 0;text-align:center}
+.review-strip h3{margin:0 0 8px;color:#79558e}
+.review-strip .art-row{margin:8px auto}
+.hint-trigger{background:#fff1cf!important;color:#805a23!important;border:2px solid #f0d48d!important;box-shadow:0 3px 0 #d9b96d!important}
+@media(max-width:520px){.guide-head{align-items:flex-start}.guide-mascot{width:58px;height:58px;font-size:34px}.guide-mascot.cat{font-size:31px}.guide-bubble{font-size:13px;padding:10px}.guide-steps{grid-template-columns:1fr}}
+`;
+document.head.insertAdjacentHTML('beforeend', `<style>${guideStyles}</style>`);
+
+function guideMascots(msg){
+  // از همان نمایش فعلی آشپز در بازی استفاده می‌شود تا ظاهر او عوض نشود.
+  return `<div class="guide-head"><div class="guide-mascots"><div class="guide-mascot" aria-label="آشپز کسری">👨🏻‍🍳</div><div class="guide-mascot cat" aria-label="گربه">🐈</div></div><div class="guide-bubble"><b>کسری:</b> ${msg}</div></div>`;
+}
+function openGuideScreen(title,msg,body,backAction='welcome()'){
+  const host=document.getElementById('game');
+  if(!host)return;
+  host.innerHTML=`<section class="guide-screen">${guideMascots(msg)}<h2 class="guide-title">${title}</h2>${body}<div class="guide-actions"><button class="primary" onclick="${backAction}">بازگشت به بازی</button></div></section>`;
+  if(typeof speak==='function')setTimeout(()=>speak(msg),120);
+}
+function showUserGuide(){
+ openGuideScreen('راهنمای ماجراجویی آشپز کسری','سلام! من کسری‌ام. اینجا با هم کسرها رو یاد می‌گیریم و به آماده شدن مهمانی کمک می‌کنیم.',`
+ <div class="guide-card"><h3>توی این بازی چه کار می‌کنی؟</h3><p>در آغاز، دو آموزش تصویری می‌بینی و بعد وارد مأموریت‌ها می‌شی. در ادامه هم آموزش‌های کسرهای مساوی و مقایسه کسرها و مأموریت‌های مهمانی رو انجام می‌دی.</p></div>
+ <div class="guide-steps"><div class="guide-step"><b>۱. خوب نگاه کن</b>تصویرها و توضیح کسری رو ببین و بشنو.</div><div class="guide-step"><b>۲. پاسخ بده</b>روی تصویر یا گزینه‌ای که فکر می‌کنی درسته بزن.</div><div class="guide-step"><b>۳. از راهنما کمک بگیر</b>اگر اشتباه کردی، دکمه راهنمایی ظاهر می‌شه.</div><div class="guide-step"><b>۴. ستاره جمع کن</b>با پاسخ درست، ستاره می‌گیری و نوار پیشرفت جلو می‌ره.</div></div>
+ <div class="guide-card"><h3>چند نکته مهم</h3><p>عجله نکن؛ تصویرها رو با دقت بررسی کن. اگر پاسخ اشتباه بود، نگران نباش. راهنمای مخصوص همان سؤال کمکت می‌کنه و می‌تونی دوباره تلاش کنی.</p></div>
+ <div class="guide-note">برای شنیدن توضیحات، صدای بازی رو روشن نگه دار. آماده‌ای؟ برگرد و دکمه «بزن بریم!» رو انتخاب کن.</div>`,'welcome()');
+}
+// صفحه آغازین: دکمه راهنمای کاربر کنار دکمه شروع
+welcome = function(){
+ shell('به آشپزخانه‌ی کسری خوش آمدی!','شروع ماجراجویی','سلام دستیار کوچولوی من! برای مهمانی بزرگی آماده می‌شوم. کمکم می‌کنی کیک و پیتزا و شکلات‌ها را عادلانه تقسیم کنیم؟ در این سفر با مفهوم کسر آشنا می‌شویم.',
+ '<div class="lesson"><span class="food">🎂 🍕 🍫</span><h3>آماده‌ای؟</h3><p>در هر مأموریت یک کار تازه داریم. با پاسخ درست یک ستاره می‌گیری و نوار پیشرفتت جلو می‌رود.</p></div><div class="actions"><button class="primary" id="startJourneyBtn" type="button" onclick="lessonWhole()">بزن بریم!</button><button class="secondary" type="button" onclick="showUserGuide()">راهنمای کاربر</button></div>');
+};
+
+function reviewPanel(title,content){
+ return `<div class="review-strip"><h3>مرور تصویری با کسری</h3><p>${title}</p>${content}<p><b>یادت بمونه:</b> قبل از رفتن به مرحله بعد، یک بار به تصویرها نگاه کن.</p></div>`;
+}
+// دو آموزش آغازین همراه با مرور تصویری در پایان هر اسلاید
+lessonWhole = function(){
+ shell('مأموریت آموزشی: کل و جزء','آموزش ۱','اول از همه باید با کل و جزء آشنا شویم. خوراکی کامل یک کل است و هر تکه از آن، یک جزء از کل به حساب می‌آید.',
+ `<div class="lesson"><div class="art-row"><img class="art-img" src="${art.cakeWhole}" alt="کیک کامل"><img class="art-img" src="${art.pizzaWhole}" alt="پیتزای کامل"></div><h3>هر خوراکی کامل = یک کل</h3><p>وقتی کیک را به ۴ قسمت مساوی تقسیم کنیم، هر تکه یک‌چهارم کیک کامل است.</p><div class="art-row">${foodDiagram('cake',4,1)}</div><p>قسمت‌ها باید مساوی باشند؛ یعنی اندازه همه با هم برابر باشد.</p></div>
+ ${reviewPanel('کل یعنی خوراکی کامل؛ جزء یعنی هر تکه از کل.',`<div class="art-row"><img class="art-img" src="${art.cakeWhole}" alt="یک کل کامل">${foodDiagram('cake',4,1)}</div><div class="guide-steps"><div class="guide-step"><b>کل</b>یک کیک کامل</div><div class="guide-step"><b>جزء</b>یک تکه از کیک تقسیم‌شده</div></div>`)}
+ <div class="actions"><button class="primary" onclick="lessonThirds()">ادامه آموزش</button></div>`);
+};
+lessonThirds = function(){
+ shell('یک‌سوم و دوسوم','آموزش ۲','این کیک دقیقاً به ۳ قسمت مساوی تقسیم شده است. هر قسمت یک‌سوم کیک است. اگر ۲ قسمت از ۳ قسمت را انتخاب کنیم، یعنی دوسوم کیک را داریم.',
+ `<div class="lesson"><div class="art-row">${foodDiagram('cake',3,1)}${foodDiagram('cake',3,2)}</div><p><b>یک‌سوم:</b> یک قسمت از سه قسمت مساوی</p><p><b>دوسوم:</b> دو قسمت از سه قسمت مساوی</p></div>
+ ${reviewPanel('مخرج می‌گوید کل به چند قسمت مساوی تقسیم شده و صورت می‌گوید چند قسمت را انتخاب کرده‌ایم.',`<div class="art-row">${foodDiagram('cake',3,1)}${foodDiagram('cake',3,2)}</div><div class="guide-steps"><div class="guide-step"><b>یک‌سوم</b>۱ قسمت از ۳ قسمت</div><div class="guide-step"><b>دوسوم</b>۲ قسمت از ۳ قسمت</div></div>`)}
+ <div class="actions"><button class="primary" onclick="question(1)">شروع مأموریت‌ها</button></div>`);
+};
+
+// برای آموزش‌های اضافه‌شده، مرور تصویری را پیش از دکمه ادامه قرار بده.
+const __showNewLessonOriginal = showNewLesson;
+showNewLesson = function(which){
+ if(which>4){startNewMissions(1);return;}
+ const oldShell=shell;
+ shell=function(title,tag,msg,body){
+   if(String(tag).startsWith('آموزش تازه')){
+     let recap='';
+     if(which===2) recap=reviewPanel('کسرهای مساوی مقدار یکسانی دارند.',`<div class="art-row">${foodDiagram('cake',2,1)}${foodDiagram('cake',4,2)}</div><b>۱/۲ = ۲/۴</b>`);
+     if(which===3) recap=reviewPanel('وقتی مخرج‌ها برابرند، صورت بزرگ‌تر کسر بزرگ‌تری می‌سازد.',`<div class="art-row">${foodDiagram('pizza',4,3)}${foodDiagram('pizza',4,1)}</div><b>۳/۴ بزرگ‌تر از ۱/۴ است.</b>`);
+     if(which===4) recap=reviewPanel('وقتی صورت‌ها برابرند، مخرج کوچک‌تر کسر بزرگ‌تری می‌سازد.',`<div class="art-row">${foodDiagram('cake',2,1)}${foodDiagram('cake',4,1)}</div><b>۱/۲ بزرگ‌تر از ۱/۴ است.</b>`);
+     const marker=body.lastIndexOf('<div class="actions">');
+     if(marker>=0)body=body.slice(0,marker)+recap+body.slice(marker);else body+=recap;
+   }
+   oldShell(title,tag,msg,body);
+ };
+ try{__showNewLessonOriginal(which)}finally{shell=oldShell}
+};
+
+let lastHintReturn='';
+function openQuestionHint(n){
+ const q=window.currentQuestion;
+ if(!q)return;
+ const correct=q.opts.find(o=>o.value===q.correct);
+ let picture='';
+ if(correct)picture=foodDiagram(correct.kind,correct.parts,correct.selected);
+ openGuideScreen('راهنمای مأموریت '+fa(n),q.help+ ' به تصویر زیر دقت کن و بعد دوباره خودت پاسخ بده.',
+ `<div class="guide-card"><h3>با هم قدم‌به‌قدم فکر کنیم</h3><p>${q.help}</p><div class="art-row">${picture}</div><p>حالا به سؤال برگرد و گزینه‌ای را انتخاب کن که با این توضیح جور درمی‌آید.</p></div><div class="guide-note">راهنما جواب را به جای تو انتخاب نمی‌کند؛ فقط یک سرنخ به تو می‌دهد.</div>`, `question(${n})`);
+}
+const __chooseOriginal=choose;
+choose=function(n,index){
+ if(answered)return;
+ const q=window.currentQuestion;
+ const chosen=q.opts[index].value;
+ if(chosen===q.correct){__chooseOriginal(n,index);return;}
+ wrong++;playTone('bad');speak('اشکالی ندارد. می‌توانی راهنمایی بگیری و دوباره تلاش کنی.');
+ const f=document.getElementById('feedback');
+ if(f){f.className='feedback show try';f.innerHTML='این پاسخ درست نیست. یک بار دیگر فکر کن؛ اگر خواستی از راهنمایی کسری کمک بگیر.';}
+ const area=document.getElementById('nextArea');
+ if(area)area.innerHTML=`<button class="secondary hint-trigger" onclick="openQuestionHint(${n})">راهنمایی کسری</button>`;
+};
+
+function openMissionHint(){
+ const m=newMissionData[newMissionIndex-1];
+ let title=m.title, textHint='', pictures='';
+ if(m.kind==='recipe'){textHint='برای پیدا کردن کسر مساوی، ببین چه تعداد از قسمت‌های مساوی رنگی شده‌اند. نصف پیتزا را می‌توان با دو قسمت از چهار قسمت مساوی هم نشان داد.';pictures=`<div class="art-row">${foodDiagram('pizza',2,1)}${foodDiagram('pizza',4,2)}</div><b>۱/۲ = ۲/۴</b>`;}
+ else if(m.kind==='mistake'){textHint='هر دو کسر مخرج ۵ دارند؛ پس اندازه قسمت‌ها برابر است. تعداد قسمت‌های انتخاب‌شده را مقایسه کن. سه قسمت از پنج قسمت از یک قسمت از پنج قسمت بیشتر است.';pictures=`<div class="art-row">${foodDiagram('pizza',5,3)}${foodDiagram('pizza',5,1)}</div>`;}
+ else if(m.kind==='ingredients'){textHint='در هر دو پیمانه فقط یک قسمت انتخاب شده است. وقتی صورت برابر باشد، قسمت‌های کل کوچک‌تر و بیشتر، سهم کوچک‌تری می‌سازند؛ پس یک‌سوم از یک‌ششم بیشتر است.';pictures=`<div class="art-row">${foodDiagram('cake',3,1)}${foodDiagram('cake',6,1)}</div>`;}
+ else{textHint='هر دو سهم به چهار قسمت مساوی تقسیم شده‌اند. تعداد قسمت‌های رنگی را مقایسه کن؛ سه قسمت از چهار قسمت بیشتر از یک قسمت از چهار قسمت است.';pictures=`<div class="art-row">${foodDiagram('pizza',4,3)}${foodDiagram('pizza',4,1)}</div>`;}
+ openGuideScreen('راهنمای '+title,textHint,`<div class="guide-card"><h3>سرنخ تصویری</h3>${pictures}<p>${textHint}</p></div><div class="guide-note">حالا برگرد و خودت پاسخ رو انتخاب کن.</div>`,`renderNewMission()`);
+}
+const __answerNewOriginal=answerNew;
+answerNew=function(id,correct){
+ if(newAnswered)return;
+ if(correct){__answerNewOriginal(id,correct);return;}
+ playTone('bad');const fb=document.getElementById('newFeedback');
+ if(fb){fb.className='feedback show try';fb.textContent='این بار درست نبود. می‌توانی از راهنمای اختصاصی این مأموریت کمک بگیری.';}
+ const next=document.getElementById('newNext');if(next)next.innerHTML='<button class="secondary hint-trigger" onclick="openMissionHint()">راهنمایی کسری</button>';
+};
+function openTimedHint(){
+ const q=timedQs[timedIndex];
+ const explanations=[
+  'برای پیدا کردن کسر مساوی با یک‌دوم، به دو قسمت از چهار قسمت مساوی نگاه کن؛ دوچهارم همان نصف است.',
+  'چون مخرج هر دو کسر ۵ است، اندازه قسمت‌ها برابر است. سه قسمت از پنج قسمت از یک قسمت از پنج قسمت بیشتر است.',
+  'در هر دو کسر یک قسمت انتخاب شده است. وقتی صورت‌ها برابرند، هرچه مخرج کوچک‌تر باشد، هر قسمت بزرگ‌تر است.'
+ ];
+ const pics=[`${foodDiagram('cake',2,1)}${foodDiagram('cake',4,2)}`,`${foodDiagram('pizza',5,3)}${foodDiagram('pizza',5,1)}`,`${foodDiagram('cake',3,1)}${foodDiagram('cake',6,1)}`][timedIndex];
+ openGuideScreen('راهنمای سفارش '+fa(timedIndex+1),explanations[timedIndex],`<div class="guide-card"><h3>به این تصویرها دقت کن</h3><div class="art-row">${pics}</div><p>${explanations[timedIndex]}</p></div>`,`timedQuestion()`);
+}
+const __answerTimedOriginal=answerTimed;
+answerTimed=function(i){
+ const q=timedQs[timedIndex];
+ if(i===q.correct){__answerTimedOriginal(i);return;}
+ playTone('bad');const fb=document.getElementById('timedFeedback');
+ if(fb){fb.className='feedback show try';fb.textContent='این پاسخ درست نیست. از راهنمایی کسری کمک بگیر یا دوباره فکر کن.';}
+ const panel=document.querySelector('.new-panel');
+ if(panel&&!document.getElementById('timedHintButton'))panel.insertAdjacentHTML('beforeend','<div class="actions"><button id="timedHintButton" class="secondary hint-trigger" onclick="openTimedHint()">راهنمایی کسری</button></div>');
+};
+// صفحه آغاز با دکمه جدید نمایش داده شود.
+welcome();
+/* ===== پایان افزونه ===== */
+
+</script>
+
 </body>
 </html>
