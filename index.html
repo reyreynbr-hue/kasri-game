@@ -487,11 +487,8 @@ function shell(title,tag,msg,body){
  if(!host) throw new Error('محفظه بازی پیدا نشد');
  host.innerHTML=chef(msg)+`<div class="stage"><h2>${title}</h2><span class="pill">${tag}</span></div>${body}`;
  setTimeout(()=>speak(msg),180);
- if(!document.getElementById('quickHelper')){
-  const b=document.createElement('div');b.id='quickHelper';b.className='helper-box';
-  b.innerHTML=`<b>راهنمای کسری</b><p>اگر در حل تمرین به کمک نیاز داری، یکی از راهنماها را انتخاب کن.</p><button onclick="helperPopup('equal')">کسر مساوی</button><button onclick="helperPopup('compare')">مقایسه کسرها</button><div id="quickHelperText"></div>`;
-  host.appendChild(b);
- }
+ // راهنما فقط با درخواست دانش‌آموز باز می‌شود و فضای ثابت صفحه را اشغال نمی‌کند.
+ host.insertAdjacentHTML('beforeend',`<button class="floating-guide" type="button" onclick="showUserGuide()" aria-label="باز کردن راهنما">؟ راهنما</button>`);
 }
 function helperPopup(t){
  const msg=t==='equal'?'برای پیدا کردن کسر مساوی، صورت و مخرج را در یک عدد یکسان ضرب کن.': 'اول بررسی کن صورت‌ها برابرند یا مخرج‌ها؛ سپس از قاعده مناسب استفاده کن.';
@@ -559,17 +556,47 @@ function openGuideScreen(title,msg,body,backAction='welcome()'){
   host.innerHTML=`<section class="guide-screen">${guideMascots(msg)}<h2 class="guide-title">${title}</h2>${body}<div class="guide-actions"><button class="primary" onclick="${backAction}">بازگشت به بازی</button></div></section>`;
   if(typeof speak==='function')setTimeout(()=>speak(msg),120);
 }
+const floatingGuideStyles = `
+.floating-guide{position:fixed;right:max(14px,calc((100vw - 1120px)/2 + 14px));bottom:14px;z-index:30;background:#fff7d9;color:#754323;border:2px solid #e6b95e;border-radius:999px;padding:10px 17px;font-weight:800;box-shadow:0 4px 12px #593d2528}
+.guide-modal-backdrop{position:fixed;inset:0;z-index:60;background:#34243b99;display:grid;place-items:center;padding:16px}
+.guide-modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fffaf0;border:4px solid #d78a3b;border-radius:24px;padding:18px;box-shadow:0 12px 35px #24152d55}
+.guide-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-modal-close{background:#f0e7f7;color:#674d7c;border-radius:12px;padding:8px 13px;font-weight:bold}
+@media(max-width:600px){.floating-guide{right:10px;bottom:10px;padding:9px 14px}.guide-modal{padding:12px}}
+`;
+document.head.insertAdjacentHTML('beforeend',`<style>${floatingGuideStyles}</style>`);
+function closeGuideModal(){
+ const el=document.getElementById('guideModalBackdrop');if(el)el.remove();
+}
+function showIdentityCard(){
+ const host=document.getElementById('game');if(!host)return;
+ host.innerHTML=`<section class="guide-screen">${guideMascots('سلام! اینجا می‌تونی شناسنامه آموزشی بازی ما رو ببینی.') }
+ <h2 class="guide-title">شناسنامه بازی آموزشی «ماجراجویی با آشپز کسری»</h2>
+ <div class="guide-card"><h3>۱. مشخصات طراح</h3><p><b>نام و نام خانوادگی:</b> ریحانه نوبری</p><p><b>دانشگاه:</b> دانشگاه فرهنگیان، پردیس حضرت فاطمه (س) قائم‌شهر</p><p><b>رشته تحصیلی:</b> آموزش کودکان با نیازهای ویژه</p><p><b>مقطع تحصیلی:</b> کارشناسی پیوسته</p></div>
+ <div class="guide-card"><h3>۲. مشخصات محتوای آموزشی</h3><p><b>درس:</b> ریاضی | <b>پایه:</b> سوم ابتدایی</p><p><b>موضوع:</b> مفهوم کسر، اجزای آن، نمایش تصویری، کسرهای مساوی و مقایسه کسرها</p><p><b>نوع محتوا:</b> بازی آموزشی تعاملی و دیجیتال</p><p><b>رویکرد:</b> یادگیری مبتنی بر بازی (Game-Based Learning)</p></div>
+ <div class="guide-card"><h3>۳. گروه هدف</h3><p>دانش‌آموزان پایه سوم ابتدایی؛ به‌ویژه دانش‌آموزان دارای دشواری در یادگیری مفاهیم ریاضی و دانش‌آموزان با نیازهای ویژه، متناسب با سطح توانایی و نیاز آموزشی آن‌ها. همچنین این بازی می‌تواند برای مرور و تثبیت آموخته‌های قبلی استفاده شود.</p></div>
+ <div class="guide-card"><h3>۴. اهداف آموزشی</h3><p><b>هدف کلی:</b> مرور، تمرین و تثبیت مفهوم کسر و تقویت درک ارتباط میان نمایش تصویری و نماد عددی آن.</p><ul><li>تشخیص مفهوم کسر در شکل‌های تصویری</li><li>شناسایی صورت و مخرج کسر</li><li>ارتباط دادن شکل تصویری با نماد عددی کسر</li><li>تشخیص کسرهای مساوی</li><li>مقایسه و مرتب‌سازی کسرها</li></ul></div>
+ <div class="guide-card"><h3>۵. طرح درس کوتاه</h3><p><b>عنوان:</b> مرور و تثبیت مفهوم کسر</p><p><b>زمان پیشنهادی:</b> ۲۰ تا ۳۰ دقیقه</p><p><b>روش تدریس:</b> بازی‌محور، تعاملی و مبتنی بر نمایش دیداری</p><p><b>مراحل اجرا:</b></p><ol><li>ایجاد انگیزه با معرفی آشپز کسری و گربه‌اش و دعوت دانش‌آموز به ماجراجویی.</li><li>مرور آموخته‌های قبلی درباره مفهوم کسر با چند پرسش کوتاه.</li><li>اجرای مأموریت‌های تشخیص، تطبیق، طبقه‌بندی، مرتب‌سازی و شناسایی کسرهای مساوی.</li><li>ارائه بازخورد و راهنمایی برای اصلاح پاسخ‌ها.</li><li>جمع‌بندی و بررسی عملکرد دانش‌آموز در فعالیت‌ها.</li></ol></div>
+ <div class="guide-actions"><button class="primary" onclick="welcome()">ورود به بازی</button></div></section>`;
+}
 function showUserGuide(){
- openGuideScreen('راهنمای ماجراجویی آشپز کسری','سلام! من کسری‌ام. اینجا با هم کسرها رو یاد می‌گیریم و به آماده شدن مهمانی کمک می‌کنیم.',`
+ closeGuideModal();
+ const overlay=document.createElement('div');
+ overlay.id='guideModalBackdrop';overlay.className='guide-modal-backdrop';
+ overlay.innerHTML=`<section class="guide-modal" role="dialog" aria-modal="true" aria-label="راهنمای بازی">
+ <div class="guide-modal-head"><h2 class="guide-title">راهنمای ماجراجویی آشپز کسری</h2><button class="guide-modal-close" onclick="closeGuideModal()">بستن ✕</button></div>
+ ${guideMascots('سلام! من کسری‌ام. اگر در هر مرحله به کمک نیاز داشتی، این راهنما رو ببین.')}
  <div class="guide-card"><h3>توی این بازی چه کار می‌کنی؟</h3><p>در آغاز، دو آموزش تصویری می‌بینی و بعد وارد مأموریت‌ها می‌شی. در ادامه هم آموزش‌های کسرهای مساوی و مقایسه کسرها و مأموریت‌های مهمانی رو انجام می‌دی.</p></div>
- <div class="guide-steps"><div class="guide-step"><b>۱. خوب نگاه کن</b>تصویرها و توضیح کسری رو ببین و بشنو.</div><div class="guide-step"><b>۲. پاسخ بده</b>روی تصویر یا گزینه‌ای که فکر می‌کنی درسته بزن.</div><div class="guide-step"><b>۳. از راهنما کمک بگیر</b>اگر اشتباه کردی، دکمه راهنمایی ظاهر می‌شه.</div><div class="guide-step"><b>۴. ستاره جمع کن</b>با پاسخ درست، ستاره می‌گیری و نوار پیشرفت جلو می‌ره.</div></div>
- <div class="guide-card"><h3>چند نکته مهم</h3><p>عجله نکن؛ تصویرها رو با دقت بررسی کن. اگر پاسخ اشتباه بود، نگران نباش. راهنمای مخصوص همان سؤال کمکت می‌کنه و می‌تونی دوباره تلاش کنی.</p></div>
- <div class="guide-note">برای شنیدن توضیحات، صدای بازی رو روشن نگه دار. آماده‌ای؟ برگرد و دکمه «بزن بریم!» رو انتخاب کن.</div>`,'welcome()');
+ <div class="guide-steps"><div class="guide-step"><b>۱. خوب نگاه کن</b>تصویرها و توضیح کسری رو ببین و بشنو.</div><div class="guide-step"><b>۲. پاسخ بده</b>روی تصویر یا گزینه‌ای که فکر می‌کنی درسته بزن.</div><div class="guide-step"><b>۳. از راهنما کمک بگیر</b>در صورت نیاز، دکمه راهنمایی همان فعالیت رو انتخاب کن.</div><div class="guide-step"><b>۴. ستاره جمع کن</b>با پاسخ درست، ستاره می‌گیری و نوار پیشرفتت جلو می‌ره.</div></div>
+ <div class="guide-card"><h3>چند نکته مهم</h3><p>عجله نکن؛ تصویرها رو با دقت بررسی کن. اگر پاسخ اشتباه بود، نگران نباش. در فعالیت‌هایی که راهنمای اختصاصی دارند، می‌تونی از سرنخ کمک بگیری و دوباره تلاش کنی.</p></div>
+ <div class="guide-note">برای شنیدن توضیحات، صدای بازی رو روشن نگه دار.</div></section>`;
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeGuideModal();});
+ document.body.appendChild(overlay);
 }
 // صفحه آغازین: دکمه راهنمای کاربر کنار دکمه شروع
 welcome = function(){
  shell('به آشپزخانه‌ی کسری خوش آمدی!','شروع ماجراجویی','سلام دستیار کوچولوی من! برای مهمانی بزرگی آماده می‌شوم. کمکم می‌کنی کیک و پیتزا و شکلات‌ها را عادلانه تقسیم کنیم؟ در این سفر با مفهوم کسر آشنا می‌شویم.',
- '<div class="lesson"><span class="food">🎂 🍕 🍫</span><h3>آماده‌ای؟</h3><p>در هر مأموریت یک کار تازه داریم. با پاسخ درست یک ستاره می‌گیری و نوار پیشرفتت جلو می‌رود.</p></div><div class="actions"><button class="primary" id="startJourneyBtn" type="button" onclick="lessonWhole()">بزن بریم!</button><button class="secondary" type="button" onclick="showUserGuide()">راهنمای کاربر</button></div>');
+ '<div class="lesson"><span class="food">🎂 🍕 🍫</span><h3>آماده‌ای؟</h3><p>در هر مأموریت یک کار تازه داریم. با پاسخ درست یک ستاره می‌گیری و نوار پیشرفتت جلو می‌رود.</p></div><div class="actions"><button class="primary" id="startJourneyBtn" type="button" onclick="lessonWhole()">بزن بریم!</button><button class="secondary" type="button" onclick="showIdentityCard()">شناسنامه بازی</button></div>');
 };
 
 function reviewPanel(title,content){
@@ -812,7 +839,7 @@ welcome();
    <p>ماجراجویی با آشپز کسری</p>
    <div class="cover-actions">
     <button class="primary" type="button" onclick="welcome()">ورود به بازی و شروع ماجراجویی</button>
-    <button class="secondary" type="button" onclick="showUserGuide()">راهنمای کاربر</button>
+    <button class="secondary" type="button" onclick="showIdentityCard()">شناسنامه بازی</button>
    </div>
   </section>`;
  };
